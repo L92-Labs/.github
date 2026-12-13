@@ -1,0 +1,49 @@
+name: Weekly dependency and license report
+on:
+  schedule:
+    - cron: '41 6 * * 1'
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/weekly.yml
+      - tools/inventory.py
+      - tools/report.sh
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        project: [agentdrop, ai-smart-router, db-mcp, domain-idea-agent, flarecrawl, gmail-mcp, kiss-review, landing, mail-mcp, mcpbridge, myclip, payetonhook]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: L92-Labs/${{ matrix.project }}
+          ref: main
+          path: project
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+        if: matrix.project == 'myclip'
+        with:
+          go-version-file: project/go.mod
+          cache: false
+      - run: bash tools/report.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: inventory-${{ matrix.project }}
+          path: report/
+          retention-days: 30

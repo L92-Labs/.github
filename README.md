@@ -21,3 +21,13 @@ python3 tools/sync.py ../source ../target HEAD~1 HEAD src/index.ts
 Inspect the entire diff locally, including configuration, private references and license changes. Gitleaks is an additional check. To stage those exact changes, repeat the command with the printed `--approve` digest. The digest binds the patch to the target path and commit. Conflicts stop the operation. Reconcile divergent files manually.
 
 Run the target project's tests and inspect `git diff --cached`. Commit with a public-safe summary and open a PR. The tool never imports the source history, commits, pushes or contacts GitHub. Keep deployment files, secrets and internal notes out of public PRs. To sync in the reverse direction, swap checkouts and choose the corresponding source revisions.
+
+## Weekly maintenance
+
+The [weekly workflow](https://github.com/L92-Labs/.github/actions/workflows/weekly.yml) runs Mondays at 06:41 UTC and supports manual runs. Its matrix covers the eleven tools and the directory. Add new projects to that matrix when listing them. Each job reads one public main branch and saves its commit, MIT license and reports as a 30-day artifact. It never pushes changes.
+
+- Node projects use their lockfile with lifecycle scripts disabled. Read `updates.json` for outdated packages and `licenses.json` for installed license declarations.
+- Rust reports use locked Cargo metadata and a dry-run update. Flarecrawl includes its Rust extractor.
+- MyClip verifies its Go module checksums and generated notices for all supported targets. See `go-modules.txt` and `THIRD_PARTY_NOTICES.txt`.
+
+The job fails on a missing project MIT license, stale MyClip notices or failed inventory commands. Missing and unlicensed package declarations produce warnings and a `review.json` file when present. The reports describe installed dependencies on Linux. Inspect platform-specific packages separately before distribution. Review license compatibility separately.
