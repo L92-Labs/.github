@@ -4,6 +4,12 @@ We build open-source tools for developers who want to run their own services and
 
 [Browse all 11 projects with screenshots](https://l92-labs.com/#repos) · [How to contribute](https://github.com/L92-Labs/.github#contributing)
 
+## Try a demo without an account
+
+- [Agentdrop sample share](https://drop.l92-labs.com/demo) — preview a file and simulate expiry without uploading anything.
+- [Payetonhook sample inbox](https://payetonhook.l92-labs.com/demo) — inspect a failed webhook and replay it locally.
+- [MyClip downloads](https://l92-labs.com/projects/myclip#downloads) — choose a desktop package or [install with Homebrew](https://github.com/L92-Labs/homebrew-tap).
+
 ## Try a hosted app
 
 | Project | What you can do | Source |
